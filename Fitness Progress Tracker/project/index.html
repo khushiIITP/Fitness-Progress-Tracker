@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Fitness Progress Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <div class="logo">
+                        <span class="icon">🏃‍♂️</span>
+                        <h1>Fitness Progress Tracker</h1>
+                    </div>
+                    <p class="welcome">Welcome back, <span id="userName">Fitness Enthusiast</span>!</p>
+                </div>
+                <div class="header-actions">
+                    <button id="exportBtn" class="btn btn-primary">
+                        📊 Export Report
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filter Controls -->
+        <section class="filter-section">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <div class="filter-icon">📅</div>
+                    <div>
+                        <h2>Data Filters</h2>
+                        <p class="filter-subtitle">Showing <span id="recordCount">30</span> records</p>
+                    </div>
+                </div>
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="dateRange">Date Range:</label>
+                        <select id="dateRange">
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Dashboard -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+                <div class="kpi-card steps-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon steps-icon">👣</div>
+                        <div class="kpi-info">
+                            <h3>Total Steps</h3>
+                            <div class="kpi-value" id="totalSteps">0</div>
+                            <div class="kpi-subtitle">Avg: <span id="avgSteps">0</span>/day</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill steps-progress" id="stepsProgress"></div>
+                    </div>
+                    <div class="kpi-stats">
+                        <span class="achievement-rate"><span id="stepsAchievement">0</span>% goal achievement</span>
+                        <span class="streak">🔥 <span id="stepsStreak">0</span> day streak</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card calories-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon calories-icon">🔥</div>
+                        <div class="kpi-info">
+                            <h3>Total Calories</h3>
+                            <div class="kpi-value" id="totalCalories">0</div>
+                            <div class="kpi-subtitle">Avg: <span id="avgCalories">0</span>/day</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill calories-progress" id="caloriesProgress"></div>
+                    </div>
+                    <div class="kpi-stats">
+                        <span class="achievement-rate"><span id="caloriesAchievement">0</span>% goal achievement</span>
+                        <span class="streak">🔥 <span id="caloriesStreak">0</span> day streak</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card active-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon active-icon">⏱️</div>
+                        <div class="kpi-info">
+                            <h3>Active Minutes</h3>
+                            <div class="kpi-value" id="totalActiveMinutes">0</div>
+                            <div class="kpi-subtitle">Avg: <span id="avgActiveMinutes">0</span>/day</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill active-progress" id="activeProgress"></div>
+                    </div>
+                    <div class="kpi-stats">
+                        <span class="achievement-rate"><span id="activeAchievement">0</span>% goal achievement</span>
+                        <span class="streak">🔥 <span id="activeStreak">0</span> day streak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>📈 Steps Trend</h3>
+                    <canvas id="stepsChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🔥 Calories Trend</h3>
+                    <canvas id="caloriesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>📊 Weekly Comparison</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🥧 Activity Distribution</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Input Section -->
+        <section class="input-section">
+            <div class="input-card">
+                <h2>📝 Add New Data</h2>
+                <form id="dataForm" class="input-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="date">Date:</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="steps">Steps:</label>
+                            <input type="number" id="steps" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="calories">Calories:</label>
+                            <input type="number" id="calories" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="activeMinutes">Active Minutes:</label>
+                            <input type="number" id="activeMinutes" min="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Data</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="insights-section">
+            <div class="insights-card">
+                <h2>💡 Performance Insights</h2>
+                <div class="insights-grid">
+                    <div class="insight-item consistency-insight">
+                        <h4>Activity Consistency</h4>
+                        <p id="consistencyInsight">Loading insights...</p>
+                    </div>
+                    <div class="insight-item performance-insight">
+                        <h4>Performance Trends</h4>
+                        <p id="performanceInsight">Loading insights...</p>
+                    </div>
+                    <div class="insight-item recommendation-insight">
+                        <h4>Personalized Recommendations</h4>
+                        <p id="recommendationInsight">Loading insights...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/fitnessData.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
